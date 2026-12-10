@@ -88,12 +88,12 @@ stages:
       size: 533041
     - path: src/tracking.py
       hash: md5
-      md5: 5c5498b9960ed9dcc66084bd68a16bb7
-      size: 784
+      md5: 3deae42066e58869e8c687f50291e87b
+      size: 2197
     - path: src/train.py
       hash: md5
-      md5: b70aa026f50a56c4c32d122d08d1f09f
-      size: 1843
+      md5: 9e9ab75a2b4ef77ef089d05d51f10725
+      size: 2109
     - path: src/utils.py
       hash: md5
       md5: 71f67813ac443f645609f585159644c1
@@ -102,16 +102,16 @@ stages:
       params.yaml:
         train:
           model: gradient_boosting
-          n_estimators: 500
-          max_depth: 4
+          n_estimators: 300
+          max_depth: 3
           min_samples_leaf: 2
           learning_rate: 0.1
           seed: 42
     outs:
     - path: models/model.joblib
       hash: md5
-      md5: 7a12e0757b4a106ee8a467a2ced80fa8
-      size: 1136992
+      md5: 860052516c1a5ae22fd719940f389e79
+      size: 398016
   evaluate:
     cmd: python -m src.evaluate
     deps:
@@ -121,16 +121,16 @@ stages:
       size: 134631
     - path: models/model.joblib
       hash: md5
-      md5: 7a12e0757b4a106ee8a467a2ced80fa8
-      size: 1136992
+      md5: 860052516c1a5ae22fd719940f389e79
+      size: 398016
     - path: src/evaluate.py
       hash: md5
-      md5: 9ad2543efb211230406267f6081c0cb2
-      size: 1651
+      md5: b8f1445d7b6cce3a3a42808b07146794
+      size: 1831
     - path: src/tracking.py
       hash: md5
-      md5: 5c5498b9960ed9dcc66084bd68a16bb7
-      size: 784
+      md5: 3deae42066e58869e8c687f50291e87b
+      size: 2197
     - path: src/utils.py
       hash: md5
       md5: 71f67813ac443f645609f585159644c1
@@ -142,9 +142,9 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: 985b8130f46aad73981f187f1d8f94d4
+      md5: fd9304397211ed1ff7f9ad4bf075d8dd
       size: 71
     - path: reports/plots/pred_vs_true.csv
       hash: md5
-      md5: cdd505eb9696a66bccd703d6c03ef51e
-      size: 10986
+      md5: 28b58a809a8f79fd69f90d2a64f8c82a
+      size: 10985
