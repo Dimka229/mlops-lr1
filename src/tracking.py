@@ -1,4 +1,5 @@
 """Работа с MLflow. Трекинг включается только при заданном MLFLOW_TRACKING_URI."""
+
 from __future__ import annotations
 
 import os
@@ -8,8 +9,10 @@ from typing import Any
 RUN_ID_FILE = Path("reports/run_id.txt")
 MODEL_URI_FILE = Path("reports/model_uri.txt")
 
+
 def enabled() -> bool:
     return bool(os.environ.get("MLFLOW_TRACKING_URI"))
+
 
 def start_run(experiment: str, params: dict[str, Any]):
     """Открывает запуск, записывает параметры и сохраняет его идентификатор."""
@@ -24,6 +27,7 @@ def start_run(experiment: str, params: dict[str, Any]):
     RUN_ID_FILE.write_text(run.info.run_id, encoding="utf-8")
     return run
 
+
 def log_metrics(metrics: dict[str, float]) -> None:
     """Дописывает метрики в запуск, открытый на этапе train."""
     if not enabled() or not RUN_ID_FILE.exists():
@@ -33,6 +37,7 @@ def log_metrics(metrics: dict[str, float]) -> None:
     run_id = RUN_ID_FILE.read_text(encoding="utf-8").strip()
     with mlflow.start_run(run_id=run_id):
         mlflow.log_metrics(metrics)
+
 
 def log_model(model, features: list[str], example) -> None:
     """Сохраняет модель вместе с сигнатурой входа и запоминает её адрес."""
