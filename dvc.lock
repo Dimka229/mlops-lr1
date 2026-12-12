@@ -9,16 +9,16 @@ stages:
       size: 562742
     - path: src/prepare.py
       hash: md5
-      md5: 0a6098e6af16761ab17afb9c25fb824a
-      size: 1970
+      md5: 488fa2d8fa3b354a6431438eef001d65
+      size: 2017
     - path: src/schema.py
       hash: md5
-      md5: 466829e6babbc22eaf71901b4cf2134b
-      size: 1137
+      md5: 258284e6f35b26cf85f222b4bd33af9e
+      size: 1907
     - path: src/utils.py
       hash: md5
-      md5: 71f67813ac443f645609f585159644c1
-      size: 946
+      md5: 9f6c0613e2814ba2e126115136220a2f
+      size: 984
     params:
       params.yaml:
         data:
@@ -54,12 +54,12 @@ stages:
       size: 587486
     - path: src/featurize.py
       hash: md5
-      md5: b901b86e57eb994b81cfd1bd82074a17
-      size: 1536
+      md5: 19345c1892278dbe2d5813dfce78cb4f
+      size: 1560
     - path: src/utils.py
       hash: md5
-      md5: 71f67813ac443f645609f585159644c1
-      size: 946
+      md5: 9f6c0613e2814ba2e126115136220a2f
+      size: 984
     params:
       params.yaml:
         data.drop:
@@ -88,30 +88,30 @@ stages:
       size: 533041
     - path: src/tracking.py
       hash: md5
-      md5: 3deae42066e58869e8c687f50291e87b
-      size: 2197
+      md5: 53f3a22dcb5fed7b1560a1852a6ff20c
+      size: 2202
     - path: src/train.py
       hash: md5
-      md5: 9e9ab75a2b4ef77ef089d05d51f10725
-      size: 2109
+      md5: a9f6b9070e046140de9219ebf13697b7
+      size: 2113
     - path: src/utils.py
       hash: md5
-      md5: 71f67813ac443f645609f585159644c1
-      size: 946
+      md5: 9f6c0613e2814ba2e126115136220a2f
+      size: 984
     params:
       params.yaml:
         train:
           model: gradient_boosting
-          n_estimators: 300
-          max_depth: 3
+          n_estimators: 500
+          max_depth: 4
           min_samples_leaf: 2
           learning_rate: 0.1
           seed: 42
     outs:
     - path: models/model.joblib
       hash: md5
-      md5: 860052516c1a5ae22fd719940f389e79
-      size: 398016
+      md5: a1f3c44b9966d35cd4f386b0cc0c4142
+      size: 1719856
   evaluate:
     cmd: python -m src.evaluate
     deps:
@@ -121,20 +121,20 @@ stages:
       size: 134631
     - path: models/model.joblib
       hash: md5
-      md5: 860052516c1a5ae22fd719940f389e79
-      size: 398016
+      md5: a1f3c44b9966d35cd4f386b0cc0c4142
+      size: 1719856
     - path: src/evaluate.py
       hash: md5
-      md5: b8f1445d7b6cce3a3a42808b07146794
-      size: 1831
+      md5: aa269b840c994fb74c56b48494792a58
+      size: 1834
     - path: src/tracking.py
       hash: md5
-      md5: 3deae42066e58869e8c687f50291e87b
-      size: 2197
+      md5: 53f3a22dcb5fed7b1560a1852a6ff20c
+      size: 2202
     - path: src/utils.py
       hash: md5
-      md5: 71f67813ac443f645609f585159644c1
-      size: 946
+      md5: 9f6c0613e2814ba2e126115136220a2f
+      size: 984
     params:
       params.yaml:
         evaluate:
@@ -142,9 +142,9 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: fd9304397211ed1ff7f9ad4bf075d8dd
+      md5: f0b135dc3c490f9816455b91176679d4
       size: 71
     - path: reports/plots/pred_vs_true.csv
       hash: md5
-      md5: 28b58a809a8f79fd69f90d2a64f8c82a
-      size: 10985
+      md5: c24c41400164d5c8d92a08ca2e6f7205
+      size: 10939

@@ -1,4 +1,5 @@
 """Этап train: обучение модели на подготовленных признаках."""
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -14,6 +15,7 @@ log = get_logger("train")
 
 FEATURES = Path("data/features/train.csv")
 MODEL_OUT = Path("models/model.joblib")
+
 
 def make_model(train_params: dict):
     name = train_params["model"]
@@ -35,6 +37,7 @@ def make_model(train_params: dict):
             random_state=seed,
         )
     raise ValueError(f"неизвестная модель: {name}")
+
 
 def main() -> None:
     params = load_params()
@@ -58,6 +61,7 @@ def main() -> None:
     log.info(
         "обучено: %s на %d строках -> %s", train_params["model"], len(frame), MODEL_OUT
     )
+
 
 if __name__ == "__main__":
     main()

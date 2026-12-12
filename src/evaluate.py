@@ -1,4 +1,5 @@
 """Этап evaluate: метрики на тесте, запись metrics.json и данных для графика."""
+
 from __future__ import annotations
 
 import json
@@ -19,6 +20,7 @@ FEATURES = Path("data/features/test.csv")
 MODEL = Path("models/model.joblib")
 METRICS_OUT = Path("reports/metrics.json")
 PLOT_OUT = Path("reports/plots/pred_vs_true.csv")
+
 
 def main() -> None:
     params = load_params()
@@ -52,6 +54,7 @@ def main() -> None:
     if metrics["r2"] < min_r2:
         log.error("R2 = %.4f ниже порога %.2f", metrics["r2"], min_r2)
         sys.exit(1)
+
 
 if __name__ == "__main__":
     main()

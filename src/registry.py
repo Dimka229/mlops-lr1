@@ -1,4 +1,5 @@
 """Реестр моделей MLflow: регистрация кандидата и продвижение в champion."""
+
 from __future__ import annotations
 
 import argparse
@@ -11,14 +12,17 @@ log = get_logger("registry")
 RUN_ID_FILE = Path("reports/run_id.txt")
 MODEL_URI_FILE = Path("reports/model_uri.txt")
 
+
 def _client():
     from mlflow import MlflowClient
 
     return MlflowClient()
 
+
 def _metric(client, version, name: str) -> float | None:
     run = client.get_run(version.run_id)
     return run.data.metrics.get(name)
+
 
 def register(model_name: str) -> str:
     import mlflow
@@ -31,6 +35,7 @@ def register(model_name: str) -> str:
     _client().set_registered_model_alias(model_name, "challenger", version.version)
     log.info("зарегистрирована версия %s, алиас challenger", version.version)
     return version.version
+
 
 def promote(model_name: str, metric: str, greater_is_better: bool = True) -> bool:
     client = _client()
@@ -61,6 +66,7 @@ def promote(model_name: str, metric: str, greater_is_better: bool = True) -> boo
         client.set_registered_model_alias(model_name, "champion", challenger.version)
     return better
 
+
 def main() -> None:
     params = load_params()["mlflow"]
     parser = argparse.ArgumentParser(description=__doc__)
@@ -72,6 +78,7 @@ def main() -> None:
         register(args.model_name)
     else:
         promote(args.model_name, args.metric)
+
 
 if __name__ == "__main__":
     main()
