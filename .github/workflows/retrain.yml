@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DAGSHUB_TOKEN: ${{ secrets.DAGSHUB_TOKEN }}
-      MLFLOW_TRACKING_URI: ${{ vars.MLFLOW_TRACKING_URI || 'https://https://dagshub.com' }}
+      MLFLOW_TRACKING_URI: ${{ vars.MLFLOW_TRACKING_URI || 'https://dagshub.com/Dimka229/mlops-lr1.mlflow' }}
       MLFLOW_TRACKING_USERNAME: ${{ vars.DAGSHUB_USERNAME || 'Dimka229' }}
       MLFLOW_TRACKING_PASSWORD: ${{ secrets.DAGSHUB_TOKEN }}
     steps:
