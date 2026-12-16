@@ -45,6 +45,7 @@ jobs:
           uv run dvc remote modify --local origin user Dimka229
           uv run dvc remote modify --local origin password "$DAGSHUB_TOKEN"
           uv run dvc pull
+          uv run dvc pull data/raw/hour.csv.dvc
       - name: Воспроизведение пайплайна
         run: uv run dvc repro
       - name: Пайплайн не должен требовать пересчёта
