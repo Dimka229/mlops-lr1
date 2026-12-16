@@ -46,7 +46,7 @@ jobs:
       - name: Обучение на обновлённых данных
         run: |
           uv run dvc add data/raw/hour.csv
-          uv run dvc repro
+          uv run dvc repro --force
 
       - name: Кандидат в реестр
         run: uv run python -m src.registry register
