@@ -111,3 +111,26 @@ uv run python -m src.predict --input data/raw/hour.csv --output reports/predicti
 # Запуск HTTP-сервиса FastAPI
 uv run uvicorn src.api:app --port 8000
 ```
+
+
+## Лабораторная работа №4. Мониторинг дрейфа и автоматическое переобучение
+
+- **Отчёт мониторинга (GitHub Pages):** https://github.io
+- **Рабочие процессы GitHub Actions:**
+  - `.github/workflows/monitor.yml` — расчёт дрейфа признаков (`Evidently`) и качества модели на потоке, публикация HTML-отчёта на GitHub Pages и автоматическое создание Issue при статусе `alert`;
+  - `.github/workflows/retrain.yml` — выгрузка обновлённых данных за 2011–2012 гг., переобучение через `dvc repro`, регистрация кандидата в MLflow Model Registry, сравнение с `champion` и продвижение новой версии.
+
+### Сравнение модели до и после переобучения (поток 2012 года, 8 734 строки)
+
+| Этап | Обучающая выборка | R² (тест) | R² (поток 2012) | MAE (поток 2012) | Дрейф признаков | Статус мониторинга |
+|---|---|---|---|---|---|---|
+| До переобучения (`champion` v1) | 2011 г. (6 916 строк) | 0.8066 | 0.6292 | 91.862 | 6 из 13 (46.2%) | `alert` |
+| После переобучения (`champion`, 2011–2012) | 2011–2012 гг. (13 903 строки) | **0.8983** | **0.9317** | **36.025** | **2 из 13 (15.4%)** | **`ok`** |
+
+### Локальный запуск мониторинга и переобучения
+
+```bash
+# Выгрузка потока 2012 года и запуск мониторинга Evidently
+uv run python -m src.ingest --from-year 2012 --until-year 2012 --out data/stream/2012.csv
+uv run python -m src.monitor --current data/stream/2012.csv --from-registry champion
+```
