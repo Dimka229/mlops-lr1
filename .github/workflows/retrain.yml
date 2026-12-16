@@ -55,7 +55,9 @@ jobs:
         run: uv run python -m src.registry promote
 
       - name: Данные и артефакты в хранилище
-        run: uv run dvc push
+        run: |
+          uv run dvc push
+          uv run dvc push data/raw/hour.csv.dvc
 
       - name: Зафиксировать версию в репозитории
         run: |
