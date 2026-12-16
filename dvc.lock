@@ -110,8 +110,8 @@ stages:
     outs:
     - path: models/model.joblib
       hash: md5
-      md5: a1f3c44b9966d35cd4f386b0cc0c4142
-      size: 1719856
+      md5: 7a12e0757b4a106ee8a467a2ced80fa8
+      size: 1136992
   evaluate:
     cmd: python -m src.evaluate
     deps:
@@ -121,8 +121,8 @@ stages:
       size: 134631
     - path: models/model.joblib
       hash: md5
-      md5: a1f3c44b9966d35cd4f386b0cc0c4142
-      size: 1719856
+      md5: 7a12e0757b4a106ee8a467a2ced80fa8
+      size: 1136992
     - path: src/evaluate.py
       hash: md5
       md5: aa269b840c994fb74c56b48494792a58
@@ -142,9 +142,9 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: f0b135dc3c490f9816455b91176679d4
+      md5: 985b8130f46aad73981f187f1d8f94d4
       size: 71
     - path: reports/plots/pred_vs_true.csv
       hash: md5
-      md5: c24c41400164d5c8d92a08ca2e6f7205
-      size: 10939
+      md5: cdd505eb9696a66bccd703d6c03ef51e
+      size: 10986

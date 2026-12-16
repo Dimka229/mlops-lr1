@@ -1,0 +1,66 @@
+name: Переобучение по расписанию
+
+on:
+  schedule:
+    - cron: "23 2 * * 1"
+  workflow_dispatch:
+    inputs:
+      until_year:
+        description: "Граница выгрузки данных"
+        default: "2012"
+
+concurrency:
+  group: retrain
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    env:
+      DAGSHUB_TOKEN: ${{ secrets.DAGSHUB_TOKEN }}
+      MLFLOW_TRACKING_URI: ${{ vars.MLFLOW_TRACKING_URI }}
+      MLFLOW_TRACKING_USERNAME: ${{ vars.DAGSHUB_USERNAME }}
+      MLFLOW_TRACKING_PASSWORD: ${{ secrets.DAGSHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+
+      - name: Данные из хранилища
+        run: |
+          uv run dvc remote modify --local origin auth basic
+          uv run dvc remote modify --local origin user Dimka229
+          uv run dvc remote modify --local origin password "$DAGSHUB_TOKEN"
+          uv run dvc pull
+
+      - name: Новая порция данных
+        run: |
+          uv run python -m src.ingest \
+            --until-year ${{ inputs.until_year || 2012 }}
+
+      - name: Обучение на обновлённых данных
+        run: |
+          uv run dvc add data/raw/hour.csv
+          uv run dvc repro
+
+      - name: Кандидат в реестр
+        run: uv run python -m src.registry register
+
+      - name: Сравнение с champion
+        run: uv run python -m src.registry promote
+
+      - name: Данные и артефакты в хранилище
+        run: uv run dvc push
+
+      - name: Зафиксировать версию в репозитории
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add dvc.lock data/raw/hour.csv.dvc reports/metrics.json
+          git diff --staged --quiet || git commit -m "переобучение $(date -u +%F)"
+          git push
